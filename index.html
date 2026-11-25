@@ -7,7 +7,7 @@
 <title>Argentinos para argentinos</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --red:#D8141F; --red-deep:#A30D16; --red-ink:#FFF6F2;
@@ -271,6 +271,106 @@ sup a{font-size:.72em;text-decoration:none;color:var(--red);font-weight:700}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;font:700 .95rem var(--display)}
 .on-red .steps li::before{background:#fff;color:var(--red-deep)}
 
+
+/* ---------- pausas: el concepto vuelve entre secciones ---------- */
+.pausa{position:relative;min-height:88vh;display:grid;align-items:center;overflow:hidden;color:#fff;isolation:isolate}
+.pausa .bg{position:absolute;inset:-28% 0;background-size:cover;background-position:center;will-change:transform;z-index:-2}
+.pausa::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,10,10,.86) 0%,rgba(60,8,12,.62) 48%,rgba(20,14,14,.18) 100%)}
+.pausa .in{width:min(1240px,100%);margin:0 auto;padding:clamp(60px,8vw,110px) max(5vw,20px)}
+.pausa q{display:block;quotes:none;font:400 clamp(2.4rem,6vw,5.4rem)/.98 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;max-width:13ch;text-wrap:balance;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.pausa q b{font-weight:400;color:#FFD9DB}
+.pausa .firma{margin-top:clamp(22px,3vw,36px);display:inline-block}
+.pausa .cap{position:absolute;right:14px;bottom:10px;margin:0;font-size:.74rem;opacity:.75}
+/* sello de tinta: firma de las pausas y marca de cada sección */
+.sello{--tinta:currentColor;display:inline-grid;place-items:center;color:var(--tinta);transform:rotate(var(--r,-8deg));mix-blend-mode:normal}
+.sello svg{display:block;width:100%;height:100%;overflow:visible}
+.sello.grande{width:clamp(150px,15vw,190px);height:clamp(150px,15vw,190px);color:#fff}
+.sello.chico{width:64px;height:64px;color:var(--red);opacity:.92;margin:0 0 6px -4px}
+.on-red .sello.chico{color:#fff}
+.sello.js{opacity:0;scale:1.9}
+.sello.js.estampado{animation:estampar .55s cubic-bezier(.2,.9,.25,1.25) forwards}
+@keyframes estampar{0%{opacity:0;scale:1.9}60%{opacity:1;scale:.94}100%{opacity:.92;scale:1}}
+@media (prefers-reduced-motion:reduce){.sello.js{opacity:.92;scale:1}.sello.js.estampado{animation:none}}
+@media (max-width:600px){.pausa{min-height:76vh}.pausa::before{background:linear-gradient(180deg,rgba(14,10,10,.35),rgba(40,8,10,.82))}.pausa .in{align-self:end}}
+
+/* ---------- próximo destino: Espacio Bichero ---------- */
+#proximo{position:relative;background:radial-gradient(90% 70% at 50% 0%,#3a0d11 0%,#140f0d 60%) ;color:#f4ece4;overflow:hidden}
+#proximo .eyebrow{color:#F3D02F}
+#proximo h2{color:#fff}
+#proximo .lead{color:#d9cfc4;max-width:62ch}
+.px-tag{display:inline-flex;gap:8px;align-items:center;font:700 .72rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#17120f;background:#F3D02F;border-radius:99px;padding:7px 14px}
+.px-salas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:8px}
+.px-sala{position:relative;border-radius:999px 999px 16px 16px;padding:clamp(70px,9vw,110px) 22px 26px;background:linear-gradient(180deg,rgba(243,208,47,.16),rgba(216,20,31,.10) 55%,rgba(255,255,255,.03));border:1px solid rgba(243,208,47,.35);box-shadow:inset 0 -40px 60px -40px rgba(0,0,0,.6),0 30px 60px -30px rgba(0,0,0,.8);text-align:center;transition:transform .35s,box-shadow .35s}
+.px-sala::before{content:"";position:absolute;left:50%;top:22px;width:56%;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle,rgba(243,208,47,.45),transparent 65%);filter:blur(6px);opacity:.8}
+.px-sala:hover{transform:translateY(-6px);box-shadow:inset 0 -40px 60px -40px rgba(0,0,0,.6),0 40px 70px -30px rgba(243,208,47,.35)}
+.px-sala svg{position:relative;width:46px;height:46px;color:#F3D02F;margin:0 auto 14px;display:block}
+.px-sala h3{font:700 1.15rem/1.2 var(--display);color:#fff;margin:0 0 8px}
+.px-sala p{margin:0;font-size:.95rem;line-height:1.45;color:#d9cfc4}
+.px-pie{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;border-top:1px dashed rgba(255,255,255,.25);padding-top:20px;color:#d9cfc4;font-size:.95rem}
+.px-pie b{color:#fff}
+@media (max-width:900px){.px-salas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.px-salas{grid-template-columns:minmax(0,1fr)}.px-sala{border-radius:50% 50% 16px 16px / 110px 110px 16px 16px;padding-top:76px}.px-sala::before{width:34%}}
+#proximo .sello.chico{color:#F3D02F}
+
+/* ---------- cómo se cuenta: campaña + video ---------- */
+#comunicacion .wrap{gap:clamp(34px,5vw,56px)!important}
+.cm-camp{display:grid;gap:0;border-top:2px solid rgba(255,255,255,.55)}
+.cm-row{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:24px;align-items:baseline;padding:clamp(16px,2.2vw,24px) 0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff}
+.cm-row small{font:700 .74rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#FFD9DB}
+.cm-row .cm-nombre{font:400 clamp(2.4rem,6.4vw,5.6rem)/.95 'Anton',Impact,sans-serif;text-transform:uppercase;margin:0}
+.cm-row .mid{font:700 clamp(1.4rem,2.8vw,2.3rem)/1.15 var(--display);margin:0;text-wrap:balance}
+.cm-video{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(22px,3.5vw,48px);align-items:center;color:#fff}
+.cm-video h3{font:700 clamp(1.5rem,2.4vw,2rem)/1.1 var(--display);margin:0 0 12px;color:#fff}
+.cm-video p{margin:0 0 16px;color:#FFE9EA;max-width:46ch}
+.cm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cm-chips span{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:6px 12px;font:600 .8rem var(--display);color:#fff}
+.cm-frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 45%,rgba(216,20,31,.6),#14100e 72%);border:6px solid #14100e;box-shadow:0 30px 60px -28px rgba(0,0,0,.7);display:grid;place-items:center;text-align:center}
+.cm-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cm-frame .play{width:clamp(64px,7vw,90px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;margin:0 auto;box-shadow:0 0 0 14px rgba(255,255,255,.12)}
+.cm-frame .play svg{width:38%;color:var(--red);margin-left:6%}
+.cm-frame p{margin:16px 0 0;color:#d9cfc4;font-size:.92rem}
+.cm-frame .tagx{position:absolute;left:16px;top:14px;font:700 .7rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#14100e;background:#F3D02F;border-radius:99px;padding:6px 12px}
+.cm-play{position:absolute;inset:0;border:0;padding:0;margin:0;background:linear-gradient(rgba(20,16,14,.05),rgba(20,16,14,.35));display:grid;place-items:center;cursor:pointer;transition:opacity .3s}
+.cm-play:hover .play{scale:1.08}.cm-play .play{transition:scale .25s}
+.cm-play:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.cm-frame.reproduciendo .cm-play{opacity:0;pointer-events:none}
+@media (max-width:760px){.cm-video{grid-template-columns:minmax(0,1fr)}.cm-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+/* ---------- en redes: feed que se desliza ---------- */
+#redes .hs-pin{background:#14100e repeating-linear-gradient(135deg,transparent 0 22px,rgba(255,255,255,.025) 22px 44px);color:#f4ece4}
+#redes .hs-track{gap:0}
+.rd-intro{width:min(440px,34vw)}
+.rd-intro .eyebrow{color:#F3D02F}
+.rd-intro h2{color:#fff;margin:6px 0 14px}
+.rd-intro p{color:#d9cfc4;margin:0 0 18px}
+.rd-intro .hint{display:inline-flex;align-items:center;gap:10px;font:700 .8rem var(--display);letter-spacing:.06em;color:#F3D02F}
+.rd-intro .hint svg{width:34px;height:14px}
+.rd-grupo{display:flex;flex-direction:column;gap:16px}
+.rd-tema{display:flex;align-items:baseline;gap:14px;color:#fff}
+.rd-tema b{font:400 clamp(1.6rem,3vw,2.4rem)/1 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.rd-tema span{font:700 .74rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:#F3D02F}
+.rd-tema em{font-style:normal;color:#a89e94;font-size:.9rem}
+.rd-fila{display:flex;gap:18px;align-items:flex-end}
+.ig-story{position:relative;margin:0;aspect-ratio:9/16;height:min(66vh,600px);border-radius:24px;overflow:hidden;background:#000;border:6px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 30px 60px -24px rgba(0,0,0,.9);flex:none}
+.ig-story:nth-child(2){transform:translateY(-22px)}
+.ig-story img{display:block;width:100%;height:100%;object-fit:cover}
+.ig-top{position:absolute;left:10px;right:10px;top:9px;z-index:2;display:flex;gap:4px}
+.ig-top i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.45)}
+.ig-top i:first-child{background:#fff}
+.rd-mock{height:min(72vh,660px);width:auto;flex:none;filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
+.rd-sep{flex:none;width:2px;height:58vh;margin:0 clamp(26px,3vw,46px);background:linear-gradient(transparent,rgba(243,208,47,.55),transparent)}
+.rd-fin{width:min(360px,28vw);align-items:flex-start}
+.rd-fin p{color:#d9cfc4;margin:18px 0 0}
+.rd-fin .sello{color:#F3D02F}
+@media (max-width:900px){
+  #redes{background:#14100e;color:#f4ece4}
+  #redes .hs-track{gap:44px}
+  .rd-intro,.rd-fin{width:auto}
+  .rd-sep{display:none}
+  .rd-fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}
+  .ig-story{height:auto;width:100%;border-width:4px;border-radius:18px}
+  .ig-story:nth-child(2){transform:translateY(-14px)}
+  .rd-mock{height:auto;width:100%}
+}
 /* bands with photo parallax */
 .photoband{position:relative;min-height:85vh;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center;padding:0}
 .photoband .bg{position:absolute;inset:-28% 0;background-size:cover;background-position:center;will-change:transform}
@@ -325,7 +425,7 @@ sup a{font-size:.72em;text-decoration:none;color:var(--red);font-weight:700}
 .answer::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 0 24px rgba(255,255,255,.06),0 0 0 48px rgba(255,255,255,.04)}
 
 /* stages */
-.stages{display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:st}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:st}
 .stage-c{counter-increment:st;position:relative;padding:22px 18px 22px;background:var(--surface);border:1px solid var(--line);margin-left:-1px;font-size:.93rem}
 .stage-c:first-child{border-radius:14px 0 0 14px;margin-left:0}
 .stage-c:last-child{border-radius:0 14px 14px 0}
@@ -540,6 +640,13 @@ section.hs{padding:0}
 .fig-f{background:#fff;color:#141414;border:6px solid #fff;display:flex;flex-direction:column}
 .fig-top{background:var(--red);color:#fff;padding:9px 12px 8px;display:flex;justify-content:space-between;align-items:center;font:700 .66rem var(--display);letter-spacing:.16em;text-transform:uppercase;border-radius:8px 8px 0 0}
 .fig-top img{width:18px;height:18px}
+.fig-futuro .fig-f{background:#17120f;color:#f4ece4;border:6px dashed rgba(255,255,255,.55)}
+.fig-futuro .fig-top{background:transparent;border-bottom:1px dashed rgba(255,255,255,.35)}
+.fig-futuro .fig-art{background:radial-gradient(circle at 50% 110%,rgba(243,208,47,.35),transparent 62%),#1f1814}
+.fig-futuro .fig-art svg{color:#F3D02F}
+.fig-futuro .fig-art .num{-webkit-text-stroke:2px rgba(243,208,47,.3)}
+.fig-futuro .fig-tx b{color:#fff}.fig-futuro .fig-tx p{color:#d9cfc4}
+.fig-futuro .fig-pie{color:#F3D02F;border-top-color:rgba(255,255,255,.2)}
 .fig-art{position:relative;flex:0 0 38%;background:radial-gradient(circle at 50% 120%,rgba(216,20,31,.18),transparent 60%),repeating-linear-gradient(135deg,#F4EEE6 0 10px,#EFE7DC 10px 20px);display:grid;place-items:center;overflow:hidden}
 .fig-art .num{position:absolute;right:6px;bottom:-14px;font:800 5.6rem/1 var(--display);color:transparent;-webkit-text-stroke:2px rgba(216,20,31,.25)}
 .fig-art svg{width:42%;height:auto;color:var(--red-deep);position:relative}
@@ -656,6 +763,22 @@ section.hs{padding:0}
 .pl-medir-p{margin:0;font:600 1.15rem/1.4 var(--display);color:var(--ink)}
 .pl-card.pl-atras{filter:brightness(.75) saturate(.85)}
 .pl-card.pl-front{filter:none}
+/* paso a paso: tan alto como la columna de fotos, con margen generoso y pasos con aire */
+.hp-c{padding:30px 30px 34px}
+.hp-c .steps{gap:20px}
+.hp-c .steps li{font-size:1.05rem;line-height:1.45;align-items:center}
+/* todo escala con el alto de la ventana: la tarjeta entra completa aun en notebooks (con pila o sin ella) */
+@media (min-width:901px){
+.hs-track>.hp-c{max-height:none;overflow:visible;margin-left:2.6vw;margin-right:1.6vw}
+.hs-track .hp-pila{margin-left:2.6vw}
+
+.pl-card .hp-c,.hs-track>.hp-c{min-height:min(76vh,680px);max-height:none;display:flex;flex-direction:column;padding:clamp(26px,5.6vh,48px) clamp(28px,3vw,46px) clamp(28px,6vh,52px)}
+.pl-card .hp-c .phead,.hs-track>.hp-c .phead{font-size:.9rem;margin:0 0 clamp(12px,3vh,28px);padding:0}
+.pl-card .hp-c .steps,.hs-track>.hp-c .steps{flex:1;justify-content:space-evenly;gap:clamp(10px,2.4vh,26px)}
+.pl-card .hp-c .steps li,.hs-track>.hp-c .steps li{font-size:clamp(.95rem,1.95vh,1.12rem);line-height:1.42;grid-template-columns:clamp(32px,4.8vh,44px) 1fr;gap:clamp(12px,1.6vw,18px)}
+.pl-card .hp-c .steps li::before,.hs-track>.hp-c .steps li::before{width:clamp(30px,4.6vh,40px);height:clamp(30px,4.6vh,40px);font-size:clamp(.85rem,1.8vh,1.05rem)}
+}
+@media (max-width:600px){.hp-c{padding:26px 22px 30px}.hp-c .steps li{font-size:1rem}}
 .pl-dots{display:none;flex-wrap:wrap;gap:6px 14px;font:700 .64rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);width:min(470px,34vw)}
 .pl-dots span{display:flex;align-items:center;gap:6px;transition:color .3s}
 .pl-dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;transition:background .3s}
@@ -697,6 +820,7 @@ section.hs{padding:0}
 <a data-sec="propuestas" href="#propuestas"><i></i><span>Propuestas</span></a>
 <a data-sec="etapas" href="#etapas"><i></i><span>Etapas</span></a>
 <a data-sec="riesgos" href="#riesgos"><i></i><span>Riesgos</span></a>
+<a data-sec="proximo" href="#proximo"><i></i><span>Próximo</span></a>
 <a data-sec="glosario" href="#glosario"><i></i><span>Glosario</span></a>
 <a data-sec="fuentes" href="#fuentes"><i></i><span>Fuentes</span></a>
 </nav>
@@ -742,6 +866,11 @@ section.hs{padding:0}
 <div class="pp-frame"><iframe src="pasaporte.html" title="Pasaporte interactivo del socio Adherente"></iframe></div>
 </div>
 </section>
+<div class="pausa" id="pausa1">
+<div class="bg" data-par="0.28" style="background-image:url(img/sobre.jpg)"></div>
+<div class="in" data-par="-0.06"><q>Llegó de Argentinos. <b>Para un argentino lejos de casa.</b></q><div class="firma"><span class="sello grande js" data-sello="firma" style="--r:-9deg"></span></div></div>
+<p class="cap">Imagen de referencia</p>
+</div>
 <section class="pat-dots" id="resumen">
 <div class="wrap stack" style="gap:44px">
 <div class="stack rv">
@@ -794,13 +923,18 @@ section.hs{padding:0}
 </div>
 </div>
 </section>
+<div class="pausa" id="pausa2">
+<div class="bg" data-par="0.28" style="background-image:url(img/entrebichos.jpg)"></div>
+<div class="in" data-par="-0.06"><q>Una tribuna que supera <b>los límites de su estadio.</b></q><div class="firma"><span class="sello grande js" data-sello="firma" style="--r:-9deg"></span></div></div>
+<p class="cap">Imagen de referencia</p>
+</div>
 <section class="hs" id="propuestas">
 <div class="hs-pin">
 <div aria-hidden="true" class="drag-hint">Arrastrá o scrolleá →</div>
 <div class="hs-track">
 <div class="hp hp-intro stack">
 <p class="eyebrow">Propuestas en detalle</p>
-<h2>Qué es, cómo se hace y qué necesita cada una</h2>
+<h2>Qué es y cómo se hace cada una</h2>
 <p class="lead">Cinco propuestas, todas desprendidas del pasaporte. Cada una responde las mismas preguntas, para poder compararlas.</p>
 </div>
 <div class="vsep"><span>El pasaporte</span></div>
@@ -817,11 +951,6 @@ section.hs{padding:0}
 <li><div>El socio ingresa el código en la web y activa su cuenta.</div></li>
 <li><div>Los sellos físicos se suman en bares aliados y en el estadio, y se espejan en la web.</div></li>
 </ol></div>
-<div class="hp hp-d"><div class="spec">
-<div><h4>Quién lo hace</h4><ul><li>Equipo de campaña: diseño, arte y producción.</li><li>Imprenta y correo: impresión y envío.</li><li>Club: aprueba escudo, diseño y lotes.</li></ul></div>
-<div><h4>Qué necesita del club</h4><ul><li>Aprobar el uso del escudo y del formato pasaporte.</li><li>Recolectar domicilio postal en el alta Adherente.</li><li>Un responsable que apruebe cada lote.</li></ul></div>
-<div><h4>Riesgos y cómo se resuelven</h4><ul><li>Envío perdido: servicio certificado, reenvío sin costo y código reemitible.</li><li>No es un documento oficial: la libreta lo aclara en la contratapa.</li><li>Atlético Tucumán usa “Pasaporte Monumental” para otro sistema <sup><a href="#f3">[3]</a></sup>: conviene chequear el nombre antes de imprimir.</li></ul></div>
-</div><p class="measure"><b>Cómo se mide.</b> Porcentaje de pasaportes activados a los 30 días de recibidos, días promedio de entrega y sellos por socio.</p></div>
 <div class="vsep"><span>Cámaras exclusivas: arco y túnel</span></div>
 <div class="hp hp-a stack"><div aria-hidden="true" class="big">02</div><span class="verb">Mirá · 1 de 2</span><h3>Cámaras exclusivas: arco y túnel</h3><p><b>Qué es.</b> Dos cámaras fijas que muestran lo que la televisión no muestra: la vista desde detrás del arco y la salida de los jugadores por el túnel. El socio elige la cámara desde la web. <span class="tag val">Sujeto a derechos de transmisión</span></p></div>
 <div class="hp hp-b"><div class="imgs rv">
@@ -838,14 +967,9 @@ section.hs{padding:0}
 <li><div>La plataforma emite a los socios con pasaporte activado, dentro de lo autorizado.</div></li>
 <li><div>El socio elige entre las cámaras.</div></li>
 </ol></div>
-<div class="hp hp-d"><div class="spec">
-<div><h4>Quién lo hace</h4><ul><li>Proveedor técnico: instalación y operación.</li><li>Club: autoriza y da conectividad.</li></ul></div>
-<div><h4>Qué necesita del club</h4><ul><li>Autorización de las cámaras y de los puntos de montaje.</li><li>Gestionar ante AFA y Liga el permiso de emisión <span class="tag val">A validar</span>.</li><li>Energía y conexión en cada punto.</li></ul></div>
-<div><h4>Riesgos y plan B</h4><ul><li>Riesgo principal: los derechos de transmisión.</li><li>Plan B: emitir solo lo que no es el partido (llegada, calentamiento, salida por el túnel, entretiempo y después del partido).</li><li>Se consulta antes de comprar equipos.</li></ul></div>
-</div><p class="measure"><b>Cómo se mide.</b> Horas vistas por socio, momentos con más audiencia y cámara preferida.</p></div>
 <div class="hp hp-photo"><div class="pbg" data-hpar="0.18" style="background-image:url(img/real-vestuario.jpg)"></div><h2>Lo que la tele no muestra.</h2><p class="cap">Foto del club, material de referencia</p></div>
 <div class="vsep"><span>Entre Bichos</span></div>
-<div class="hp hp-a stack"><div aria-hidden="true" class="big">03</div><span class="verb">Mirá · 2 de 2</span><h3>Entre Bichos</h3><p><b>Qué es.</b> La tribuna en primera persona. Un hincha que va a la cancha lleva una GoPro sujeta con una bincha elástica a la gorra. Un socio del exterior lo elige y ve el partido con sus ojos y escucha los cantos. No es una cámara más: es un hincha con otro hincha. <span class="tag val">Es la propuesta con más riesgo</span></p></div>
+<div class="hp hp-a stack"><div aria-hidden="true" class="big">03</div><span class="verb">Mirá · 2 de 2</span><h3>Entre Bichos</h3><p><b>Qué es.</b> La tribuna en primera persona. Un hincha que va a la cancha lleva una GoPro sujeta con una bincha elástica a la gorra. Un socio del exterior lo elige y ve el partido con sus ojos y escucha los cantos. No es una cámara más: es un hincha con otro hincha.</p></div>
 <div class="hp hp-b"><div class="imgs rv">
 <figure class="imgbox" style="margin:0"><div class="pw"><img alt="Vista desde la gorra de un hincha, en la tribuna" data-hpar="0.05" height="782" src="img/entrebichos.jpg" width="1400"/></div></figure>
 <figure class="imgbox" style="margin:0;max-width:340px;justify-self:center"><div class="pw"><img alt="Gorra roja con el escudo y una GoPro sujeta con una bincha elástica" height="630" src="img/gorra.jpg" style="aspect-ratio:4/3;transform:none" width="840"/></div><figcaption>El equipo del anfitrión</figcaption></figure>
@@ -857,11 +981,6 @@ section.hs{padding:0}
 <li><div>El socio del exterior elige a qué anfitrión acompañar, según el sector de la tribuna.</div></li>
 <li><div>Durante lo que esté autorizado, ve y escucha lo que ve el anfitrión. Al final se devuelve el kit.</div></li>
 </ol></div>
-<div class="hp hp-d"><div class="spec">
-<div><h4>Quién lo hace</h4><ul><li>Anfitriones voluntarios.</li><li>Técnico del equipo de campaña, en la puerta.</li><li>Club: seguridad y autorización.</li></ul></div>
-<div><h4>Qué necesita del club</h4><ul><li>Autorización de seguridad para ingresar equipos de grabación <span class="tag val">A validar</span>.</li><li>Cartel visible en la tribuna que avise de la grabación.</li><li>Definir el beneficio del anfitrión (a proponer: mercadería o descuento en el abono).</li></ul></div>
-<div><h4>Riesgos y plan B</h4><ul><li>Derechos de transmisión: si no se permite el partido, se usa antes y después.</li><li>Privacidad de terceros: aviso en la tribuna y emisión con un retraso corto para poder cortar si hace falta.</li><li>Si el equipo no puede ingresar: celular en un soporte aprobado.</li></ul></div>
-</div><p class="measure"><b>Cómo se mide.</b> Anfitriones activos, sesiones, tiempo viendo con un anfitrión y repetición de pares anfitrión–socio.</p></div>
 <div class="vsep"><span>Bares y pubs aliados</span></div>
 <div class="hp hp-a stack"><div aria-hidden="true" class="big">04</div><span class="verb">Alentá</span><h3>Bares y pubs aliados</h3><p><b>Qué es.</b> Bares en ciudades del exterior que pasan los partidos de Argentinos y tienen el sello oficial para el pasaporte. Es el lugar físico donde el socio alienta con otros hinchas y suma sellos. Cada bar aliado es territorio Argentinos: entrar es pisar suelo del club.</p></div>
 <div class="hp hp-b"><div class="imgs rv">
@@ -875,23 +994,13 @@ section.hs{padding:0}
 <li><div>El sello queda registrado en la web, con la fecha y el partido.</div></li>
 <li><div>Cada mes se revisa cuántos sellos tuvo cada bar.</div></li>
 </ol></div>
-<div class="hp hp-d"><div class="spec">
-<div><h4>Quién lo hace</h4><ul><li>Coordinador part-time de la campaña.</li><li>Bares aliados.</li><li>Club: aprueba el convenio tipo.</li></ul></div>
-<div><h4>Qué necesita del club</h4><ul><li>Un modelo de convenio y el permiso de uso de marca para los bares.</li><li>Un referente de marketing para el vínculo.</li></ul></div>
-<div><h4>Riesgos y cómo se resuelven</h4><ul><li>Poca concurrencia: se empieza por bares donde ya se juntan argentinos.</li><li>Sellos falsos: sello numerado y QR que cambia en cada partido.</li><li>La licencia para pasar el partido en cada país es responsabilidad del bar.</li></ul></div>
-</div><p class="measure"><b>Cómo se mide.</b> Bares activos, sellos por bar y por partido, y socios distintos por bar.</p></div>
 <div class="vsep"><span>Regalar el pasaporte</span></div>
 <div class="hp hp-a stack"><div aria-hidden="true" class="big">05</div><span class="verb">Regalá · una posibilidad más</span><h3>Regalar el pasaporte</h3><p><b>Qué es.</b> Un socio, o cualquier persona, le regala el pasaporte a otro argentino que vive afuera. La dedicatoria es: “Para: un argentino. De: Argentinos.”</p></div>
-<div class="hp hp-b"><div class="stack">
-<div class="card"><h3>Qué necesita</h3><p>Un flujo de alta “para otra persona” y el consentimiento del destinatario antes de guardar sus datos.</p></div>
-<div class="card"><h3>Cómo se mide</h3><p>Pasaportes regalados y porcentaje activado.</p></div>
-</div></div>
 <div class="hp hp-c stack"><h4 class="phead">Paso a paso</h4><ol class="steps">
 <li><div>Quien regala paga el alta en la web y carga nombre, dirección y un mensaje para el destinatario.</div></li>
 <li><div>El pasaporte llega con la dedicatoria.</div></li>
 <li><div>El destinatario ingresa el código, acepta ser socio y sus datos se confirman en ese momento.</div></li>
 </ol></div>
-<div class="hp hp-d"><div class="spec"></div></div>
 </div>
 </div>
 </section>
@@ -900,7 +1009,7 @@ section.hs{padding:0}
 <div class="stack rv">
 <p class="eyebrow">Etapas</p>
 <h2>De la aprobación al lanzamiento</h2>
-<p class="lead">Cinco etapas en orden. Las duraciones se definen con el club cuando respondan los pedidos.</p>
+<p class="lead">Cinco etapas en orden y una sexta, a futuro. Las duraciones se definen con el club cuando respondan los pedidos.</p>
 </div>
 <div class="stages rv">
 <div class="stage-c"><b>Acuerdos y permisos</b>Consulta de derechos a AFA y Liga, escudo, domicilio en el alta, convenio tipo.</div>
@@ -908,23 +1017,65 @@ section.hs{padding:0}
 <div class="stage-c"><b>Prueba piloto</b>Un partido de prueba, bares en pocas ciudades y primeros pasaportes.</div>
 <div class="stage-c"><b>Lanzamiento</b>Video de campaña, redes, bares aliados y primeras altas.</div>
 <div class="stage-c"><b>Medición y ajuste</b>Revisión de indicadores y decisiones sobre qué escalar.</div>
+<div class="stage-c futuro"><b>Espacio Bichero</b>Expansión: un espacio virtual exclusivo para socios Adherentes, que se abre con el código del pasaporte.</div>
 </div>
 </div>
 </section>
+<div class="pausa" id="pausa3">
+<div class="bg" data-par="0.28" style="background-image:url(img/sellos.jpg)"></div>
+<div class="in" data-par="-0.06"><q>No importa dónde estés, <b>siempre jugás de local.</b></q><div class="firma"><span class="sello grande js" data-sello="firma" style="--r:-9deg"></span></div></div>
+<p class="cap">Imagen de referencia</p>
+</div>
 <section class="on-red pat-stripes" id="comunicacion">
-<div class="wrap stack" style="gap:30px">
+<div class="wrap stack">
 <div class="stack rv"><p class="eyebrow">Comunicación</p><h2>Cómo se cuenta</h2></div>
-<div class="grid g3">
-<div class="card rv" style="color:var(--ink)"><h3>Campaña</h3><p>“Argentinos para argentinos”. Claim: “El mejor lugar de la cancha está a 10.000 km.” Firma: “Exportamos talento. Importamos hinchas.”</p></div>
-<div class="card rv" style="color:var(--ink)"><h3>Video de lanzamiento</h3><p>Una pieza de unos 60 segundos. Abre con humor de hinchas y cierra con una llamada a asociarse: aparece el pasaporte, se abre y cae el sello “Presente”. Guion en desarrollo.</p></div>
-<div class="card rv" style="color:var(--ink)"><h3>Piezas para redes y bares</h3><p>Imágenes del pasaporte y de los sellos, y piezas para cada ciudad con los bares aliados donde se ve el partido.</p></div>
+<div class="cm-camp rv">
+<div class="cm-row"><small>Campaña</small><p class="cm-nombre">Argentinos para argentinos</p></div>
+<div class="cm-row"><small>Claim</small><p class="mid">El mejor lugar de la cancha está a 10.000 km.</p></div>
+<div class="cm-row"><small>Firma</small><p class="mid">Exportamos talento. Importamos hinchas.</p></div>
+</div>
+<div class="cm-video rv">
+<div><h3>Video de lanzamiento</h3><p>Una pieza de un minuto. Abre con humor de hinchas y cierra con una llamada a asociarse: aparece el pasaporte, se abre y cae el sello “Presente”.</p>
+<div class="cm-chips"><span>1 minuto</span><span>Humor de hinchas</span><span>Llamada a asociarse</span></div></div>
+<div class="cm-frame" id="cmVideo"><video src="img/video-lanzamiento.mp4" poster="img/video-portada.jpg" preload="metadata" playsinline controls aria-label="Video de lanzamiento de la campaña Argentinos para argentinos"></video><button type="button" class="cm-play" aria-label="Reproducir el video de lanzamiento"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></button></div>
+</div>
+</div>
+</section>
+<section class="hs" id="redes">
+<div class="hs-pin">
+<div class="hs-track">
+<div class="hp rd-intro stack"><p class="eyebrow">En redes</p><h2>La campaña, en el feed del club</h2><p>Stories y posteos desde la cuenta oficial. Cada pieza le recuerda al hincha de afuera que su lugar lo espera, y lo lleva al pasaporte.</p><span class="hint">Seguí bajando <svg viewBox="0 0 34 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h31M26 1l6 6-6 6"/></svg></span></div>
+<div class="rd-sep" aria-hidden="true"></div>
+<div class="hp rd-grupo"><div class="rd-tema"><span>01</span><b>Pasaporte</b><em>Stories</em></div><div class="rd-fila"><figure class="ig-story"><img src="img/redes/story-pasaporte-1.jpg" alt="Story: De Argentinos, para Argentinos. Un hombre recoge el paquete en la puerta" width="1080" height="1935"/><div class="ig-top"><i></i><i></i><i></i></div></figure><figure class="ig-story"><img src="img/redes/story-pasaporte-2.jpg" alt="Story: Estés donde estés. El pasaporte abierto con los datos del socio" width="1080" height="1935"/><div class="ig-top"><i></i><i></i><i></i></div></figure></div></div>
+<div class="rd-sep" aria-hidden="true"></div>
+<div class="hp rd-grupo"><div class="rd-tema"><span>02</span><b>Entre Bichos</b><em>Stories</em></div><div class="rd-fila"><figure class="ig-story"><img src="img/redes/story-entrebichos-1.jpg" alt="Story: Un hincha te transmite, desde la tribuna de Argentinos" width="1080" height="1935"/><div class="ig-top"><i></i><i></i><i></i></div></figure><figure class="ig-story"><img src="img/redes/story-entrebichos-2.jpg" alt="Story: Un abrazo a la distancia, dos hinchas festejando" width="1080" height="1935"/><div class="ig-top"><i></i><i></i><i></i></div></figure></div></div>
+<div class="rd-sep" aria-hidden="true"></div>
+<div class="hp rd-grupo"><div class="rd-tema"><span>03</span><b>Bares</b><em>Stories</em></div><div class="rd-fila"><figure class="ig-story"><img src="img/redes/story-bares-1.jpg" alt="Story: En España, presentes. El pasaporte sellado en un bar" width="1080" height="1935"/><div class="ig-top"><i></i><i></i><i></i></div></figure><figure class="ig-story"><img src="img/redes/story-bares-2.jpg" alt="Story: Lo sellás. El bar estampa el pasaporte" width="1080" height="1935"/><div class="ig-top"><i></i><i></i><i></i></div></figure></div></div>
+<div class="rd-sep" aria-hidden="true"></div>
+<div class="hp rd-grupo"><div class="rd-tema"><span>04</span><b>En el feed</b><em>Perfil y posteo</em></div><div class="rd-fila"><img class="rd-mock" src="img/redes/mockup-feed.webp" alt="Perfil de Instagram del club con la grilla de la campaña" width="1080" height="2067"/><img class="rd-mock" src="img/redes/mockup-post.webp" alt="Posteo de Instagram: Un abrazo a la distancia" width="932" height="1936"/></div></div>
+<div class="rd-sep" aria-hidden="true"></div>
+<div class="hp rd-fin stack"><span class="sello grande js" data-sello="firma" style="--r:-8deg"></span><p>Todas las piezas firman igual: Argentinos para argentinos.</p></div>
 </div>
 </div>
 </section>
 <section class="on-red pat-rings" id="riesgos">
 <div class="wrap stack" style="gap:30px">
 <div class="stack rv"><p class="eyebrow">Riesgos y validaciones</p><h2>Qué puede salir mal y cómo lo resolvemos</h2></div>
-<div class="rk-grid"><article class="rk rv"><div class="rk-n">01</div><h3>Derechos de transmisión</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>No se permite emitir el partido, o solo con retraso.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Consulta formal primero. Plan B: contenido antes, en el entretiempo y después del partido.</p></div></article><article class="rk rv"><div class="rk-n">02</div><h3>Privacidad en la tribuna</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>Entre Bichos graba a personas que no dieron permiso.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Cartel de aviso, acuerdo con anfitriones, retraso corto y política de datos.</p></div></article><article class="rk rv"><div class="rk-n">03</div><h3>Conectividad</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>La señal se corta.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Conexión celular combinada y prueba en un partido antes del lanzamiento.</p></div></article><article class="rk rv"><div class="rk-n">04</div><h3>Envíos y aduana</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>El pasaporte se pierde o se demora.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Servicio certificado con seguimiento, reenvío sin costo y código reemitible. Se prueba en cada país piloto.</p></div></article><article class="rk rv"><div class="rk-n">05</div><h3>Poco uso en bares</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>Los bares no se llenan de hinchas.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Empezar por bares donde ya se juntan argentinos.</p></div></article><article class="rk rv"><div class="rk-n">06</div><h3>Bajas de socios</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>El socio paga unos meses y se va.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Novedades mensuales, sellos como motivo para volver y revisión de retención.</p></div></article><article class="rk rv"><div class="rk-n">07</div><h3>El tono del humor</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>“Bicho raro” puede leerse como cargada de hinchada rival.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Usarlo solo en primera persona, entre hinchas de Argentinos, y revisar el guion con el club.</p></div></article><article class="rk rv"><div class="rk-n">08</div><h3>El nombre “pasaporte”</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>Se confunde con un documento oficial o choca con otra marca.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Aclarar en la libreta que no es un documento y chequear el nombre antes de imprimir.</p></div></article></div>
+<div class="rk-grid"><article class="rk rv"><div class="rk-n">01</div><h3>Derechos de transmisión</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>No se permite emitir el partido, o solo con retraso.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Consulta formal primero. Plan B: contenido antes, en el entretiempo y después del partido.</p></div></article><article class="rk rv"><div class="rk-n">02</div><h3>Privacidad en la tribuna</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>Entre Bichos graba a personas que no dieron permiso.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Cartel de aviso, acuerdo con anfitriones, retraso corto y política de datos.</p></div></article><article class="rk rv"><div class="rk-n">03</div><h3>Conectividad</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>La señal se corta.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Conexión celular combinada y prueba en un partido antes del lanzamiento.</p></div></article><article class="rk rv"><div class="rk-n">04</div><h3>Envíos y aduana</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>El pasaporte se pierde o se demora.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Servicio certificado con seguimiento, reenvío sin costo y código reemitible. Se prueba en cada país piloto.</p></div></article><article class="rk rv"><div class="rk-n">05</div><h3>Poco uso en bares</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>Los bares no se llenan de hinchas.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Empezar por bares donde ya se juntan argentinos.</p></div></article><article class="rk rv"><div class="rk-n">06</div><h3>Bajas de socios</h3><div class="rk-b bad"><small>Qué podría pasar</small><p>El socio paga unos meses y se va.</p></div><div class="rk-b good"><small>Cómo lo resolvemos</small><p>Novedades mensuales, sellos como motivo para volver y revisión de retención.</p></div></article></div>
+</div>
+</section>
+<section id="proximo">
+<div class="wrap stack" style="gap:30px">
+<div class="stack rv"><p class="eyebrow">Próximo destino</p><h2>Espacio Bichero</h2>
+<p class="lead">Un lugar que no existe en La Paternal, pero sí para los socios Adherentes. Se entra con el mismo código del pasaporte y guarda lo que ningún hincha vio todavía.</p>
+<p><span class="px-tag">Próximamente · Etapa 6</span></p></div>
+<div class="px-salas">
+<article class="px-sala rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6l16 9v18l-16 9-16-9V15z"/><path d="M8 15l16 9 16-9M24 24v18"/></svg><h3>Objetos únicos</h3><p>Camisetas, pelotas y trofeos históricos del club, en 3D: se giran y se miran de cerca.</p></article>
+<article class="px-sala rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 28v-4a14 14 0 0 1 28 0v4"/><rect x="6" y="28" width="8" height="12" rx="3"/><rect x="34" y="28" width="8" height="12" rx="3"/></svg><h3>Audios inéditos</h3><p>Lo que se dice en el vestuario, charlas técnicas y relatos históricos que nunca salieron.</p></article>
+<article class="px-sala rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="4"/><path d="M21 19l9 5-9 5z"/></svg><h3>Videos y archivo</h3><p>Material guardado del club, publicado por primera vez y solo para socios.</p></article>
+<article class="px-sala rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="17" ry="6"/><path d="M24 7c-5 5-5 29 0 34M24 7c5 5 5 29 0 34"/></svg><h3>Recorrido 360°</h3><p>El estadio por dentro, como una sala más: vestuario, túnel y campo de juego.</p></article>
+</div>
+<div class="px-pie rv"><span><b>Es una posibilidad de crecimiento</b>, no parte del primer año: no suma al presupuesto. Se evalúa con los resultados de la etapa de medición.</span><span>El pasaporte que ya tienen es la llave.</span></div>
 </div>
 </section>
 <div class="photoband" id="band3" style="min-height:60vh">
@@ -965,7 +1116,6 @@ section.hs{padding:0}
 <footer>
 <img alt="Escudo de Argentinos Juniors" src="img/escudo.svg"/>
 <p>Argentinos para argentinos · MiniBrief #2 Socio Internacional · Grupo 1, DMT6AV</p>
-<p style="opacity:.7;margin-top:6px">Las imágenes marcadas como ilustrativas fueron generadas con IA. Las fotos marcadas como del club son material de referencia.</p>
 </footer>
 <canvas aria-hidden="true" id="confetti"></canvas>
 <script>
@@ -1039,7 +1189,8 @@ section.hs{padding:0}
     '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40l6-2L38 14l-4-4L10 34z"/><path d="M30 14l4 4M8 40l2-6"/><circle cx="36" cy="36" r="5"/></svg>',
     '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 42V6"/><path d="M12 8c8-4 14 4 24 0v18c-10 4-16-4-24 0"/></svg>',
     '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20v8h6l14 8V12l-14 8z"/><path d="M34 18c3 3 3 9 0 12M38 14c6 6 6 14 0 20"/></svg>',
-    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h36"/><path d="M10 36V26M20 36V18M30 36V22M40 36V10"/></svg>'
+    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 42h36"/><path d="M10 36V26M20 36V18M30 36V22M40 36V10"/></svg>',
+    '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 42V20a12 12 0 0 1 24 0v22"/><path d="M6 42h36M24 14v-6M17 30h14M24 24v12"/></svg>'
   ];
   var et = $('#etapas'), stagesEl = $('#etapas .stages');
   var figs = [];
@@ -1051,8 +1202,9 @@ section.hs{padding:0}
     var deck = document.createElement('div'); deck.className = 'deck';
     $$('.stage-c', stagesEl).forEach(function(c, i){
       var t = $('b', c).textContent; $('b', c).remove(); var d = c.textContent.trim();
-      var fg = document.createElement('div'); fg.className = 'fig';
-      fg.innerHTML = '<div class="fig-in"><div class="fig-f"><div class="fig-top"><span>Etapa '+(i+1)+'</span><img src="img/escudo.svg" alt=""></div>'+
+      var fut = c.classList.contains('futuro');
+      var fg = document.createElement('div'); fg.className = 'fig' + (fut ? ' fig-futuro' : '');
+      fg.innerHTML = '<div class="fig-in"><div class="fig-f"><div class="fig-top"><span>Etapa '+(i+1)+(fut ? ' · A futuro' : '')+'</span><img src="img/escudo.svg" alt=""></div>'+
         '<div class="fig-art"><span class="num">'+(i+1)+'</span>'+ICON[i%ICON.length]+'</div>'+
         '<div class="fig-tx"><b>'+t+'</b><p>'+d+'</p><span class="fig-pie">Argentinos para argentinos</span></div></div>'+
         '<div class="fig-b"><img src="img/escudo.svg" alt=""></div></div>';
@@ -1110,7 +1262,7 @@ section.hs{padding:0}
   var PL_GAP = 26;
   function medirPilas(){
     pilas.forEach(function(o){
-      var cw = Math.min(470, innerWidth*.34), n = o.cards.length, h = 0;
+      var cw = Math.min(520, innerWidth*.36), n = o.cards.length, h = 0;
       o.cw = cw;
       o.cards.forEach(function(c){ c.style.width = cw + 'px'; c._h = c.offsetHeight; h = Math.max(h, c._h); });
       o.H = h; o.area.style.height = (h + 100) + 'px';
@@ -1165,10 +1317,17 @@ section.hs{padding:0}
   function ppFrame(){
     if (!ppSec || !ppFr || !mqDesk.matches || !ppFr.contentWindow) return;
     var r = ppSec.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-    var p = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1) * PP_N;
+    var raw = clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1) * PP_N;
+    /* cada página queda quieta un tramo y gira en el medio: al frenar se ve una página entera */
+    var k = Math.min(Math.floor(raw), PP_N - 1), fr = clamp((raw - k - .22) / .56, 0, 1);
+    var p = raw >= PP_N ? PP_N : k + fr*fr*(3 - 2*fr);
     if (Math.abs(p - ppLast) < .002) return; ppLast = p;
     ppFr.contentWindow.postMessage({pp: p}, '*');
   }
+  addEventListener('message', function(e){
+    var w = (e.data || {}).wheel;
+    if (typeof w === 'number' && isFinite(w)){ scrollBy({top: clamp(w, -400, 400), behavior: 'auto'}); }
+  });
   addEventListener('message', function(e){
     var d = e.data || {}; if (typeof d.go !== 'number' || !ppSec || !mqDesk.matches) return;
     var top = ppSec.getBoundingClientRect().top + scrollY, max = ppSec.offsetHeight - innerHeight;
@@ -1402,6 +1561,45 @@ section.hs{padding:0}
     }
   }
 })();
+</script>
+
+<script>
+{
+  /* sellos "Argentinos para argentinos": firma de las pausas y marca chica en cada sección */
+  const ring = (id, txt) => `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="${id}" d="M100,100 m-65,0 a65,65 0 1,1 130,0 a65,65 0 1,1 -130,0"/></defs>
+<circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<text font-family="Anton, Impact, sans-serif" font-size="19" fill="currentColor"><textPath href="#${id}" startOffset="0" textLength="404" lengthAdjust="spacing">ARGENTINOS PARA ARGENTINOS ★ ARGENTINOS PARA ARGENTINOS ★</textPath></text>
+${txt}</svg>`;
+  const centroFirma = '<text x="100" y="98" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="25" fill="currentColor">AAAJ</text><text x="100" y="120" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="currentColor">SOCIO</text>';
+  let n = 0;
+  document.querySelectorAll('[data-sello="firma"]').forEach(el => { el.innerHTML = ring('sf' + (n++), centroFirma); el.setAttribute('role','img'); el.setAttribute('aria-label','Sello: Argentinos para argentinos'); });
+  const secs = ['resumen','camino','propuestas','etapas','comunicacion','riesgos','proximo','glosario','fuentes'];
+  secs.forEach((id, i) => {
+    const sec = document.getElementById(id); if (!sec) return;
+    const eb = sec.querySelector('.eyebrow'); if (!eb) return;
+    const s = document.createElement('span'); s.className = 'sello chico js';
+    s.style.setProperty('--r', ((i % 2 ? 1 : -1) * (6 + (i * 5) % 9)) + 'deg');
+    s.setAttribute('aria-hidden','true');
+    s.innerHTML = ring('sc' + i, `<text x="100" y="117" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="48" fill="currentColor">${String(i + 1).padStart(2,'0')}</text>`);
+    eb.parentNode.insertBefore(s, eb);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('estampado'); io.unobserve(e.target); } }), {threshold:.6});
+  document.querySelectorAll('.sello.js').forEach(el => io.observe(el));
+}
+</script>
+
+
+<script>
+{
+  /* video de lanzamiento: botón propio encima, después quedan los controles nativos */
+  const f = document.getElementById('cmVideo');
+  if (f){
+    const v = f.querySelector('video'), b = f.querySelector('.cm-play');
+    b.addEventListener('click', () => { f.classList.add('reproduciendo'); const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+    v.addEventListener('play', () => f.classList.add('reproduciendo'));
+  }
+}
 </script>
 </body>
 </html>

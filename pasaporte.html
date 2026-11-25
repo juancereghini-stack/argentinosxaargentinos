@@ -28,7 +28,7 @@
 :root[data-theme="dark"]{--table:#1E1B19;--table-2:#141211;--ui:#E9E3D8;--ui-soft:#A49B8F;--ui-bg:rgba(40,36,33,.7);color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html,body{height:100%;overflow:hidden;overscroll-behavior:auto}
 body{margin:0;background:transparent;color:var(--ui);font-family:var(--f-body);-webkit-font-smoothing:antialiased}
 .snaps{display:none}
 .book{touch-action:pan-y;cursor:grab}
@@ -458,7 +458,7 @@ button{font:inherit;color:inherit}
   const go = i => { const k = Math.max(0, Math.min(N-1, Math.round(i)));
     if (driven){ try{ parent.postMessage({go:k}, '*'); }catch(e){} return; }
     TGT = k; if (matchMedia('(prefers-reduced-motion: reduce)').matches) POS = TGT; kick(); };
-  addEventListener('message', e => { const d = e.data || {}; if (typeof d.pp !== 'number') return; if (!driven){ driven = true; count.dataset.init = ''; } POS = TGT = Math.max(0, Math.min(N-1, d.pp)); render(); });
+  addEventListener('message', e => { const d = e.data || {}; if (typeof d.pp !== 'number') return; if (!driven){ driven = true; count.dataset.init = ''; } TGT = Math.max(0, Math.min(N-1, d.pp)); if (matchMedia('(prefers-reduced-motion: reduce)').matches){ POS = TGT; render(); } else kick(); });
   /* arrastrar el libro para pasar las hojas (y tocar la tapa para abrirlo) */
   let dragX = null, dragP = 0, moved = false, lastX = 0, vel = 0;
   book.addEventListener('pointerdown', e => {
@@ -478,6 +478,14 @@ button{font:inherit;color:inherit}
     if (wasMoved){ go(vel < -2 ? Math.ceil(POS) : vel > 2 ? Math.floor(POS) : Math.round(POS)); }
     else if (cur === 0 && e.target.closest('.cover')) go(1);
   });
+  addEventListener('pointercancel', () => { dragX = null; moved = false; book.classList.remove('arrastra'); });
+  /* con la página de afuera manejando las hojas, la rueda sobre el pasaporte mueve la página */
+  addEventListener('wheel', e => {
+    if (!driven || e.ctrlKey || sheetBg.classList.contains('open')) return;
+    e.preventDefault();
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+    try{ parent.postMessage({wheel: e.deltaY * k}, '*'); }catch(_){}
+  }, {passive:false});
   prev.onclick = () => go(cur-1); next.onclick = () => go(cur+1);
   addEventListener('keydown', e => {
     if (e.target.closest('input,textarea') || sheetBg.classList.contains('open')) return;
