@@ -383,7 +383,7 @@ sup a{font-size:.72em;text-decoration:none;color:var(--red);font-weight:700}
 .tk:hover{z-index:4}
 .tk:hover .tk-in{translate:0 -5px}
 .tk:focus-visible{outline:3px solid var(--ink);outline-offset:5px;border-radius:12px}
-.tk-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.75,.2,1),translate .25s}
+.tk-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,0,.55,1),translate .25s}
 .tk.vuelta .tk-in{transform:rotateY(180deg)}
 .tk-f,.tk-b{position:absolute;inset:0;display:flex;flex-direction:column;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 24px -14px rgba(0,0,0,.6)}
 /* frente */
@@ -978,7 +978,7 @@ sup a{font-size:.72em;text-decoration:none;color:var(--red);font-weight:700}
 .st-wrap .ig-story img{transition:transform 1.2s cubic-bezier(.2,1,.3,1)}
 .st-wrap:hover .ig-story img{transform:scale(1.06)}
 .eb-fan .st-wrap.in:hover>*{transform:translateY(-22px) rotate(0deg) scale(1.04)}
-.tk:hover .tk-in{translate:0 -10px;rotate:-2deg;transition:translate .45s cubic-bezier(.2,1.5,.4,1),rotate .45s cubic-bezier(.2,1.5,.4,1)}
+.tk:hover .tk-in{translate:0 -10px;rotate:-2deg;transition:transform .7s cubic-bezier(.45,0,.55,1),translate .45s cubic-bezier(.2,1.5,.4,1),rotate .45s cubic-bezier(.2,1.5,.4,1)}
 .br-card{transition:transform .45s cubic-bezier(.2,1.45,.4,1)}
 .br-card:hover{transform:translateY(-8px) rotate(-1deg)}
 .eb-vale{transition:rotate .5s cubic-bezier(.2,1.5,.4,1),translate .5s cubic-bezier(.2,1.5,.4,1)}
@@ -1091,6 +1091,26 @@ h1,h2,h3{line-height:1.12}
 @keyframes czGolpe{30%{translate:0 5px}60%{translate:0 -2px}100%{translate:0 0}}
 .vj-txt h3{line-height:1.18!important;padding-top:.08em}
 .br-card .ig-story{transform:none!important;translate:none!important;animation:none!important}
+
+/* figuritas: el dorso se ve en todos los navegadores (Safari ignoraba backface-visibility) */
+.tk-f{transform:rotateY(0deg) translateZ(1px);transition:opacity 0s linear .35s}
+.tk-b{transform:rotateY(180deg) translateZ(1px);opacity:0;transition:opacity 0s linear .35s}
+.tk{z-index:1}.tk.vuelta,.tk:hover{z-index:30}
+.tk.vuelta .tk-f{opacity:0}
+.tk.vuelta .tk-b{opacity:1}
+.tk-f::after{mix-blend-mode:normal}
+
+/* dorso de figuritas: todo el texto más arriba y compacto */
+.tk-b{padding:9px 11px 8px!important}
+.fg-d-top{padding-bottom:4px!important;margin-bottom:6px!important}
+.tk-b b{font-size:.95rem!important;line-height:1!important;margin-bottom:3px}
+.fg-d-tx{line-height:1.3}
+.fg-d-pie{margin-top:8px!important;padding-top:4px!important;font-size:.5rem!important;letter-spacing:.06em!important;line-height:1.3}
+
+.pp-txt{max-width:560px!important}
+.pp-h{font-size:clamp(2rem,3.4vw,3.1rem)!important;line-height:1.05!important}
+.pp-h span{display:block;white-space:nowrap}
+.pp-txt .lead{margin-top:.6em}
 /* bands with photo parallax */
 .photoband{position:relative;min-height:85vh;display:grid;place-items:center;overflow:hidden;color:#fff;text-align:center;padding:0}
 .photoband .bg{position:absolute;inset:-28% 0;background-size:cover;background-position:center;will-change:transform}
@@ -1595,7 +1615,7 @@ section.hs{padding:0}
 <div class="pp-sticky">
 <div class="pp-txt stack">
 
-<h2>Es lo primero que llega a casa.</h2>
+<h2 class="pp-h"><span>Es lo primero</span> <span>que llega a casa.</span></h2>
 <p class="lead">Una libreta con su nombre y un código único, que llega por correo. Es la llave de todo lo demás.</p><div class="tks tks-uno"><button type="button" class="tk" style="--r:-3.2deg;--i:0" aria-pressed="false"><span class="tk-in"><span class="tk-f"><span class="fg-top"><span>★ AAAJ</span><span>Nº 05</span></span><span class="fg-foto"><img src="img/escudo.svg" alt=""/><b class="fg-tit">Regalalo</b></span><small>Una posibilidad más</small><i aria-hidden="true">↻</i></span><span class="tk-b"><span class="fg-d-top"><span>Nº 05</span><span>★ AAAJ</span></span><b>Regalalo</b><span class="fg-d-tx">Cualquiera puede regalarle el pasaporte a un argentino que vive afuera. Llega con la dedicatoria “Para: un argentino. De: Argentinos.”</span><span class="fg-d-pie">Álbum · Argentinos para argentinos</span></span></span></button></div>
 <p class="pp-hint"><i></i>Seguí bajando: las hojas pasan solas</p>
 </div>
