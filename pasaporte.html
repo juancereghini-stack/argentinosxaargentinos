@@ -39,7 +39,7 @@ body{margin:0;background:transparent;color:var(--ui);font-family:var(--f-body);-
 .book{--h:min(80svh,calc((100vw - 28px)*1.418));}
 @media (min-width:700px){.book{--h:min(76svh,calc((100vw - 140px)/2*1.418))}}
 .book{--w:calc(var(--h)/1.418);position:relative;width:var(--w);height:var(--h);transform:translateX(var(--shift,0px));pointer-events:auto}
-.leaf{position:absolute;inset:0;container-type:inline-size;transform-origin:left center;transform:perspective(2400px) rotateY(calc(var(--f,0)*-180deg));transform-style:preserve-3d;will-change:transform}
+.leaf{position:absolute;inset:0;container-type:inline-size;transform-origin:left center;transform:perspective(2400px) rotateY(calc(var(--f,0)*-180deg));transform-style:preserve-3d}
 .leaf.far{visibility:hidden}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:.6cqw 1.8cqw 1.8cqw .6cqw;background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18),0 18px 40px -18px rgba(40,25,10,.45)}
 .face.front::before{content:"";position:absolute;inset:0 auto 0 0;width:6cqw;background:linear-gradient(90deg,rgba(0,0,0,.10),transparent);pointer-events:none;z-index:5}
@@ -48,7 +48,7 @@ body{margin:0;background:transparent;color:var(--ui);font-family:var(--f-body);-
 .face.back::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.03),rgba(0,0,0,.16));opacity:calc((1 - var(--f,0))*2.2)}
 .face.back.redback{background:#B92B33}
 .face.back .wm{position:absolute;inset:auto 0 12cqw 0;opacity:.5}
-.shake{animation:shake .32s cubic-bezier(.3,.7,.4,1)}
+.book.shake{animation:shake .32s cubic-bezier(.3,.7,.4,1)}
 @keyframes shake{0%{translate:0 0}30%{translate:0 .6cqw}60%{translate:0 -.25cqw}100%{translate:0 0}}
 
 /* ---------- common page type ---------- */
@@ -135,7 +135,8 @@ button{font:inherit;color:inherit}
 .p5 .hint{top:131cqw}
 
 /* ---------- stamps ---------- */
-.stamp{display:block;width:100%;height:100%;overflow:visible;mix-blend-mode:multiply}
+.stamp{display:block;width:100%;height:100%;overflow:visible;opacity:.92}
+.safari .stamp g{filter:none}
 .slam{animation:slam .42s cubic-bezier(.2,.9,.25,1) both}
 @keyframes slam{0%{transform:scale(1.9) rotate(var(--r0,-14deg));opacity:0}55%{transform:scale(.94) rotate(var(--r,0deg));opacity:1}75%{transform:scale(1.03) rotate(var(--r,0deg))}100%{transform:scale(1) rotate(var(--r,0deg))}}
 
@@ -197,6 +198,7 @@ button{font:inherit;color:inherit}
 
 @media (prefers-reduced-motion:reduce){.slam,.shake,.cue,.here::after,.sheet{animation:none!important}}
 </style>
+<script>if(/^((?!chrome|android|crios|fxios).)*safari/i.test(navigator.userAgent))document.documentElement.classList.add('safari')</script>
 </head>
 <body>
 
@@ -420,8 +422,9 @@ button{font:inherit;color:inherit}
   /* ---------- state ---------- */
   const blank = () => ({fields:{}, photo:null, sig:null, stadium:null, slots:[null,null,null,null,null,null], free:[]});
   let S = blank();
-  try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch(e){}
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+  /* cada vez que se carga la página el pasaporte arranca en blanco */
+  try { localStorage.removeItem(KEY); } catch(e){}
+  const save = () => {}; /* sin memoria: cada carga arranca en blanco */
 
   const today = () => { const d=new Date(); return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear(); };
   const esc = s => String(s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -568,11 +571,11 @@ button{font:inherit;color:inherit}
 
   /* ---------- stamps ---------- */
   function stadiumStamp(date){
-    return '<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><g filter="url(#ink)" fill="none" stroke="#C9373F" color="#C9373F">'+
+    return '<svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#C9373F" color="#C9373F">'+
       '<defs><path id="arcT" d="M30,100 a70,70 0 1,1 140,0"/><path id="arcB" d="M21,100 a79,79 0 0,0 158,0"/></defs>'+
       '<circle cx="100" cy="100" r="95" stroke-width="5"/><circle cx="100" cy="100" r="86" stroke-width="1.6"/>'+
       '<circle cx="100" cy="100" r="58" stroke-width="1.6" stroke-dasharray="4 4"/>'+
-      '<text fill="currentColor" stroke="none" font-family="Archivo, Arial Black, sans-serif" font-weight="800" font-size="11.5" letter-spacing="2.4"><textPath href="#arcT" startOffset="50%" text-anchor="middle">ESTADIO DIEGO A. MARADONA</textPath></text>'+
+      '<text fill="currentColor" stroke="none" font-family="Archivo, Arial Black, sans-serif" font-weight="800" font-size="11" letter-spacing="1.6"><textPath href="#arcT" startOffset="50%" text-anchor="middle">ESTADIO DIEGO A. MARADONA</textPath></text>'+
       '<text fill="currentColor" stroke="none" font-family="Archivo, Arial Black, sans-serif" font-weight="800" font-size="10" letter-spacing="2.2"><textPath href="#arcB" startOffset="50%" text-anchor="middle">LA PATERNAL · '+esc(date)+'</textPath></text>'+
       '<g fill="currentColor" stroke="none"><use href="#star" x="70" y="52" width="9" height="9"/><use href="#star" x="94" y="46" width="12" height="12"/><use href="#star" x="121" y="52" width="9" height="9"/></g>'+
       '<g transform="rotate(-9 100 110)">'+
@@ -582,7 +585,7 @@ button{font:inherit;color:inherit}
   }
   function barStamp(city, bar, date){
     const C = esc(city.toUpperCase()), long = city.length > 9;
-    return '<svg class="stamp" viewBox="0 0 260 170" aria-hidden="true"><g filter="url(#ink)" fill="none" stroke="#3F67AE">'+
+    return '<svg class="stamp" viewBox="0 0 260 170" aria-hidden="true"><g fill="none" stroke="#3F67AE">'+
       '<rect x="4" y="4" width="252" height="162" rx="10" stroke-width="7"/><rect x="18" y="16" width="224" height="138" rx="4" stroke-width="2.4"/>'+
       '<text x="34" y="46" fill="#3F67AE" stroke="none" font-family="Archivo, Arial Black, sans-serif" font-weight="800" font-size="15" letter-spacing="2.6">BAR ARGENTINOS</text>'+
       '<text x="32" y="100" fill="#3F67AE" stroke="none" font-family="Anton, Impact, sans-serif" font-size="50"'+(long?' textLength="196" lengthAdjust="spacingAndGlyphs"':'')+'>'+C+'</text>'+
@@ -604,7 +607,7 @@ button{font:inherit;color:inherit}
     stadiumHint.textContent = 'Sellado el ' + S.stadium.date + '. ¡Bienvenido a La Paternal!';
     stadium.setAttribute('aria-label','Sellado el ' + S.stadium.date);
   }
-  stadium.onclick = () => { if (S.stadium) return; S.stadium = {date: today(), r: rot()}; save(); drawStadium(true); setTimeout(() => thump(stadium.closest('.face')), 230); };
+  stadium.onclick = () => { if (S.stadium) return; S.stadium = {date: today(), r: rot()}; save(); drawStadium(true); setTimeout(() => thump(book), 230); };
 
   // bar slots
   const slots = document.getElementById('slots');
@@ -617,7 +620,7 @@ button{font:inherit;color:inherit}
         b.innerHTML = '<div class="sw'+(i===animIdx?' slam':'')+'" style="--r:'+s.r+'deg">'+barStamp(s.city,s.bar,s.date)+'</div>';
       } else {
         b.innerHTML = '<span class="plus">+ Sellar</span>'; b.setAttribute('aria-label','Sellar casillero ' + (i+1));
-        b.onclick = () => openSheet(st => { S.slots[i] = st; save(); drawSlots(i); setTimeout(() => thump(slots.closest('.face')), 230); });
+        b.onclick = () => openSheet(st => { S.slots[i] = st; save(); drawSlots(i); setTimeout(() => thump(book), 230); });
       }
       slots.appendChild(b);
     });
@@ -634,7 +637,7 @@ button{font:inherit;color:inherit}
   }
   function freeAt(x,y){
     if (S.free.length >= 6){ free.querySelector('.empty')?.remove(); return; }
-    openSheet(st => { S.free.push(Object.assign(st,{x,y})); save(); drawFree(true); setTimeout(() => thump(free.closest('.face')), 230); });
+    openSheet(st => { S.free.push(Object.assign(st,{x,y})); save(); drawFree(true); setTimeout(() => thump(book), 230); });
   }
   free.addEventListener('click', e => { const r = free.getBoundingClientRect(); freeAt(Math.min(78,Math.max(22,(e.clientX-r.left)/r.width*100)), Math.min(85,Math.max(15,(e.clientY-r.top)/r.height*100))); });
   free.addEventListener('keydown', e => { if (e.key==='Enter'){ e.preventDefault(); freeAt(30 + Math.random()*40, 20 + S.free.length*12 % 60); } });
